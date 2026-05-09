@@ -29,7 +29,6 @@ const els = {
   englishTitle: document.querySelector("#englishTitle"),
   answerPanel: document.querySelector("#answerPanel"),
   movieAnswer: document.querySelector("#movieAnswer"),
-  roundHint: document.querySelector("#roundHint"),
   startButton: document.querySelector("#startButton"),
   showButton: document.querySelector("#showButton"),
   nextButton: document.querySelector("#nextButton"),
@@ -37,14 +36,6 @@ const els = {
   soundButton: document.querySelector("#soundButton"),
   burstLayer: document.querySelector("#burstLayer")
 };
-
-const hints = [
-  "Act it out, sing it, gesture wildly. No judgment here.",
-  "The clock is your villain. Go fast.",
-  "Team up, shout guesses, enjoy the chaos.",
-  "Tiny clue, big drama. Make it cinematic.",
-  "Someone knows this. They just need to panic correctly."
-];
 
 function decodeEntities(value) {
   const textarea = document.createElement("textarea");
@@ -190,10 +181,6 @@ function updateSoundButton() {
   els.soundButton.setAttribute("aria-pressed", String(state.soundOn));
 }
 
-function setHint(message) {
-  els.roundHint.textContent = message;
-}
-
 function launchBurst() {
   const colors = ["#f2b84b", "#3fc1b8", "#ef7dc0", "#f7f2e9"];
   const centerX = window.innerWidth / 2;
@@ -224,7 +211,6 @@ function setTimer(seconds) {
 
   if (state.running && !state.revealed && seconds > 0 && seconds <= 5) {
     playCue(seconds <= 3 ? "warning" : "tick");
-    setHint(seconds <= 3 ? "Last chance. Say something brave." : "Five seconds. The room should be loud now.");
   }
 }
 
@@ -240,7 +226,6 @@ function revealAnswer() {
   els.showButton.disabled = true;
   els.nextButton.disabled = false;
   els.stage.classList.add("is-revealed");
-  setHint("Answer revealed. Lock in the reactions.");
   playCue("reveal");
   launchBurst();
 }
@@ -269,7 +254,6 @@ function showRound() {
   els.nextButton.disabled = true;
   els.startButton.textContent = "Restart";
   state.running = true;
-  setHint(hints[state.index % hints.length]);
   startTimer();
 }
 
@@ -315,7 +299,6 @@ async function loadMovies() {
   shuffleMovies();
   els.roundTotal.textContent = String(state.movies.length);
   els.englishTitle.textContent = "Press Start to play";
-  setHint("Press Start when everyone is ready.");
   setTimer(ROUND_SECONDS);
   updateSoundButton();
 }
@@ -338,7 +321,6 @@ els.shuffleButton.addEventListener("click", () => {
   state.revealed = false;
   els.roundNumber.textContent = "0";
   els.englishTitle.textContent = "Press Start to play";
-  setHint("Fresh order. Same pressure.");
   els.answerPanel.hidden = true;
   els.showButton.disabled = true;
   els.nextButton.disabled = true;
