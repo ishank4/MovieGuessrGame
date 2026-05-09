@@ -14,7 +14,7 @@
             <p class="eyebrow">Movie Guessr</p>
             <h1>Guess the movie from its English meaning</h1>
           </div>
-          <div class="hud">
+          <div class="hud" hidden>
             <button id="soundButton" class="sound-button" type="button" aria-pressed="true">Sound On</button>
             <div class="scoreboard" aria-label="Game progress">
               <span id="roundNumber">0</span>
@@ -22,6 +22,33 @@
               <span id="roundTotal">0</span>
             </div>
           </div>
+        </div>
+
+        <section class="players" aria-label="Player scores">
+          <div id="player1Card" class="player-card is-leading">
+            <span id="player1Label">Player 1</span>
+            <strong id="player1Score">0</strong>
+          </div>
+          <div id="player2Card" class="player-card">
+            <span id="player2Label">Player 2</span>
+            <strong id="player2Score">0</strong>
+          </div>
+        </section>
+
+        <section id="nameSetup" class="name-setup" aria-label="Player names">
+          <label>
+            <span>Player 1 name</span>
+            <input id="player1Name" type="text" value="Player 1" maxlength="18" autocomplete="off">
+          </label>
+          <label>
+            <span>Player 2 name</span>
+            <input id="player2Name" type="text" value="Player 2" maxlength="18" autocomplete="off">
+          </label>
+        </section>
+
+        <div id="winnerBanner" class="winner-banner" hidden>
+          <p class="label">Winner</p>
+          <h2 id="winnerText"></h2>
         </div>
 
         <div class="timer-wrap" aria-label="Time remaining">
@@ -48,6 +75,8 @@
         <div class="controls">
           <button id="startButton" type="button">Start</button>
           <button id="showButton" type="button" disabled>Show Answer</button>
+          <button id="player1Button" type="button" disabled>Player 1 +1</button>
+          <button id="player2Button" type="button" disabled>Player 2 +1</button>
           <button id="nextButton" type="button" disabled>Next</button>
           <button id="shuffleButton" type="button">Shuffle</button>
         </div>
