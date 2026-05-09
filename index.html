@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movie Guessr</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="stage" aria-live="polite">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Movie Guessr</p>
+            <h1>Guess the movie from its English meaning</h1>
+          </div>
+          <div class="hud">
+            <button id="soundButton" class="sound-button" type="button" aria-pressed="true">Sound On</button>
+            <div class="scoreboard" aria-label="Game progress">
+              <span id="roundNumber">0</span>
+              <span>/</span>
+              <span id="roundTotal">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-wrap" aria-label="Time remaining">
+          <svg class="timer-ring" viewBox="0 0 120 120" role="img" aria-hidden="true">
+            <circle class="timer-track" cx="60" cy="60" r="52"></circle>
+            <circle id="timerProgress" class="timer-progress" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="timer-readout">
+            <strong id="secondsLeft">15</strong>
+            <span>seconds</span>
+          </div>
+        </div>
+
+        <article class="prompt-panel">
+          <p class="label">English name</p>
+          <h2 id="englishTitle">Loading movies...</h2>
+          <p id="roundHint" class="round-hint">Press Start when everyone is ready.</p>
+        </article>
+
+        <article id="answerPanel" class="answer-panel" hidden>
+          <p class="label">Answer</p>
+          <h2 id="movieAnswer"></h2>
+        </article>
+
+        <div class="controls">
+          <button id="startButton" type="button">Start</button>
+          <button id="showButton" type="button" disabled>Show Answer</button>
+          <button id="nextButton" type="button" disabled>Next</button>
+          <button id="shuffleButton" type="button">Shuffle</button>
+        </div>
+      </section>
+      <div id="burstLayer" class="burst-layer" aria-hidden="true"></div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
